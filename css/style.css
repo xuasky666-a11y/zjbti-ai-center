@@ -40,7 +40,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @supports not (selector(::-webkit-scrollbar)) {
-  html { scrollbar-width: thin; scrollbar-color: var(--blue) #10182c; }
+  html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .3) rgba(255, 255, 255, .06); }
 }
 body {
   font-family: var(--font);
@@ -54,11 +54,16 @@ a { text-decoration: none; color: inherit; }
 img { display: block; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
-/* 自定义滚动条：取自页面蓝色族 */
+/* 自定义滚动条：中性灰/白透明度渐变（不用彩色） */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #10182c; }
-::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--cta-a), var(--blue)); border-radius: 8px; border: 2px solid #10182c; }
-::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--blue), #034494); }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, .05); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, .18));
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .3)); background-clip: padding-box; }
 
 /* 可复着色图标（mask 取自 Figma 导出 SVG） */
 .i-arrow, .i-hash, .user-chevron { display: inline-block; background: currentColor; -webkit-mask: var(--mask) no-repeat center / contain; mask: var(--mask) no-repeat center / contain; }

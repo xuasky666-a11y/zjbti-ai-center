@@ -32,11 +32,11 @@
 .user-chevron.chevron2 { --mask: url('../assets/figma/chevron2.svg'); }
 
 /* 课程滚动区：设计稿内滚动滑条 12px 圆角黑 10% */
-.course-scroll { max-height: 1152px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, .1) transparent; }
+.course-scroll { max-height: 1152px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, .18) transparent; }
 .course-scroll::-webkit-scrollbar { width: 12px; }
 .course-scroll::-webkit-scrollbar-track { background: transparent; }
-.course-scroll::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .1); border-radius: 20px; }
-.course-scroll::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, .18); }
+.course-scroll::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(0, 0, 0, .22), rgba(0, 0, 0, .1)); border-radius: 20px; }
+.course-scroll::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, rgba(0, 0, 0, .32), rgba(0, 0, 0, .18)); }
 
 .course-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
 
