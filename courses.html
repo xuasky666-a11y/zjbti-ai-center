@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="浙江工商职业技术学院网络教学平台 · 我教的课：选择课程封面进入对应工作台，AI 助教全程伴学。">
+<meta name="theme-color" content="#18223D">
+<title>我教的课 · AI 中心 · 浙江工商职业技术学院</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/courses.css">
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <img class="hero-photo" src="assets/figma/hero-texture.webp" alt="" width="2193" height="939">
+    <img class="hero-overlay" src="assets/figma/hero2-overlay.svg" alt="">
+    <img class="hero-circuit" src="assets/figma/hero2-circuit.svg" alt="">
+  </div>
+
+  <div class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="assets/figma/logo.png" alt="浙江工商职业技术学院" width="279" height="46">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>网络教学平台</strong>
+        <small>Online teaching platform</small>
+      </span>
+    </div>
+    <a class="user" href="index.html" title="返回智能服务中枢">
+      <img class="user-avatar" src="assets/figma/avatar.png" alt="" width="40" height="40">
+      <span class="user-name">张文杰</span>
+      <span class="user-chevron chevron2" aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <div class="hero-center">
+    <div class="hero-title-row">
+      <img class="wing" src="assets/figma/wing2-l.svg" alt="" aria-hidden="true">
+      <h1>智能服务中枢</h1>
+      <img class="wing" src="assets/figma/wing2-r.svg" alt="" aria-hidden="true">
+    </div>
+    <nav class="hero-pills" aria-label="服务导航">
+      <a href="index.html#services" style="--i:0">校内知识</a>
+      <a href="index.html#zhixue" style="--i:1">学习辅助</a>
+      <a href="index.html#zhili" style="--i:2">效率工具</a>
+      <a href="index.html#zhixuan" style="--i:3">成长智能体</a>
+      <a href="https://wm.spark-truth.com/wm_WEB/?signId=9fda78046cc05da336c93961626b52" target="_blank" rel="noopener" style="--i:4">接入统一服务网络</a>
+    </nav>
+  </div>
+
+  <p class="bubble">您好，我是AI智能体，<br>有任何问题都可以点我提问</p>
+  <img class="mascot" src="assets/figma/mascot2.png" alt="AI 中心吉祥物" width="138" height="172">
+</header>
+
+<div class="wrap">
+  <main class="panel panel-courses">
+    <div class="sec-head courses-head" data-reveal>
+      <div class="sec-titles">
+        <img class="sec-diamond" src="assets/figma/diamond2.svg" alt="" aria-hidden="true">
+        <h2>我教的课</h2>
+        <p class="sec-note">选择课程封面，进入对应工作台</p>
+      </div>
+      <div class="courses-tools">
+        <div class="tabs" role="tablist" aria-label="课程状态筛选">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="all">全部课程</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="teaching">在教课程</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="ended">结束课程</button>
+        </div>
+        <form class="search" id="searchForm" role="search">
+          <input id="searchInput" type="search" placeholder="搜索课程名称" aria-label="搜索课程名称" autocomplete="off">
+          <button class="search-btn" type="submit" aria-label="搜索"><span class="i-search" aria-hidden="true"></span></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="course-scroll" id="courseScroll">
+      <div class="course-grid" id="courseGrid" aria-live="polite"></div>
+      <div class="course-empty" id="courseEmpty" hidden>
+        <p>未找到相关课程</p>
+        <button type="button" id="resetFilters">清除筛选条件</button>
+      </div>
+    </div>
+
+    <div class="pagination" data-reveal>
+      <div class="pages" id="pages">
+        <button class="page-item edge" id="prevPage" type="button">上一页</button>
+        <span class="page-numbers" id="pageNumbers"></span>
+        <button class="page-item edge" id="nextPage" type="button">下一页</button>
+      </div>
+      <div class="jump">
+        <span class="jump-box">第<input id="jumpInput" type="text" inputmode="numeric" value="1" aria-label="跳转页码">页</span>
+        <button class="page-item jump-btn" id="jumpBtn" type="button">跳转</button>
+      </div>
+      <label class="page-size">
+        <select id="pageSize" aria-label="每页数量">
+          <option value="12" selected>12 条/页</option>
+          <option value="24">24 条/页</option>
+          <option value="48">48 条/页</option>
+        </select>
+        <span class="i-caret" aria-hidden="true"></span>
+      </label>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <img class="footer-logo" src="assets/figma/logo.png" alt="浙江工商职业技术学院" width="340" height="56">
+      <div class="footer-contact">
+        <p>地址：宁波市海曙区机场路1988号 （315012）</p>
+        <p>校办电话：0574-87422077</p>
+        <p>招生办电话：0574-87422148</p>
+      </div>
+      <div class="footer-qr">
+        <span class="qr-block">
+          <span class="qr-frame"><img src="assets/figma/qr.svg" alt="微信公众号二维码" width="51" height="51"></span>
+          <span class="qr-label">微信公众号</span>
+        </span>
+        <span class="qr-block">
+          <span class="qr-frame"><img src="assets/figma/qr.svg" alt="视频号二维码" width="51" height="51"></span>
+          <span class="qr-label">视频号</span>
+        </span>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <span class="license"><img src="assets/figma/license.png" alt="" width="22" height="22">浙ICP备05014612号-1</span>
+      <span>浙公网安备33021202000136号</span>
+      <span>版权所有 © 2010 浙江工商职业技术学院</span>
+    </div>
+  </footer>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/courses.js"></script>
+</body>
+</html>

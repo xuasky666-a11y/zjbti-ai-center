@@ -1,0 +1,28 @@
+<svg width="1920" height="420" viewBox="0 0 1920 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_349_2047" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="420">
+<rect width="1920" height="420" fill="url(#paint0_radial_349_2047)"/>
+</mask>
+<g mask="url(#mask0_349_2047)">
+<rect width="1920" height="420" fill="#18223D"/>
+</g>
+<mask id="mask1_349_2047" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="420">
+<rect width="1920" height="420" fill="url(#paint1_linear_349_2047)"/>
+</mask>
+<g mask="url(#mask1_349_2047)">
+<path d="M0 0H1920V420H0V0Z" fill="url(#paint2_linear_349_2047)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_349_2047" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960) rotate(90) scale(420 2436.73)">
+<stop offset="0.86" stop-opacity="0"/>
+<stop offset="0.98"/>
+</radialGradient>
+<linearGradient id="paint1_linear_349_2047" x1="960" y1="420" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+<stop offset="0.704347" stop-opacity="0"/>
+<stop offset="1"/>
+</linearGradient>
+<linearGradient id="paint2_linear_349_2047" x1="0" y1="210" x2="1920" y2="210" gradientUnits="userSpaceOnUse">
+<stop offset="0.478532" stop-color="#0D48A3"/>
+<stop offset="1" stop-color="#1AABFF"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,145 @@
+/* ============================================================
+   我教的课（Figma 349:2044 真值还原）
+   ============================================================ */
+.panel-courses { padding: 60px clamp(24px, 6.25vw, 120px) 80px; gap: 40px; }
+.courses-head { min-height: 54px; }
+.courses-tools { display: flex; align-items: center; gap: 40px; }
+
+/* 三态页签 */
+.tabs { display: flex; gap: 1px; padding: 4px; background: #fff; border-radius: 50px; }
+.tab {
+  padding: 12px 30px; border: 0; border-radius: 50px;
+  background: transparent; cursor: pointer;
+  font-family: var(--font); font-size: 18px; font-weight: 400; line-height: 1.2;
+  color: rgba(0, 0, 0, .7); white-space: nowrap;
+  transition: background .3s var(--ease), color .3s;
+}
+.tab:not(.active):hover { background: rgba(0, 0, 0, .05); }
+.tab.active { background: linear-gradient(90deg, #0F9FFF 0%, #2969FF 100%); color: #fff; font-weight: 900; }
+
+/* 搜索胶囊 */
+.search { display: flex; align-items: center; width: 280px; height: 54px; padding: 4px 4px 4px 24px; background: #fff; border-radius: 50px; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 18px/1.2 var(--font); color: #131B26; }
+.search input::placeholder { color: rgba(0, 0, 0, .3); }
+.search-btn {
+  flex: none; width: 46px; height: 46px; border: 0; border-radius: 50px;
+  background: linear-gradient(90deg, #0F9FFF 0%, #2969FF 100%);
+  display: grid; place-items: center; cursor: pointer;
+  transition: filter .3s, transform .3s var(--ease);
+}
+.search-btn:hover { filter: brightness(1.08); transform: scale(1.05); }
+.i-search { width: 20px; height: 20px; background: #fff; -webkit-mask: url('../assets/figma/search.svg') no-repeat center / contain; mask: url('../assets/figma/search.svg') no-repeat center / contain; }
+.user-chevron.chevron2 { --mask: url('../assets/figma/chevron2.svg'); }
+
+/* 课程滚动区：设计稿内滚动滑条 12px 圆角黑 10% */
+.course-scroll { max-height: 1152px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, .1) transparent; }
+.course-scroll::-webkit-scrollbar { width: 12px; }
+.course-scroll::-webkit-scrollbar-track { background: transparent; }
+.course-scroll::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .1); border-radius: 20px; }
+.course-scroll::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, .18); }
+
+.course-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+
+/* 课程卡：364 高，封面与白_body_-20 叠压 */
+.course-card {
+  position: relative; display: flex; flex-direction: column;
+  height: 364px; border-radius: 30px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 .5px #DADDE5, 0 1px .5px 0 rgba(38, 74, 128, .16);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+  animation: card-in .6s var(--ease) both;
+  animation-delay: calc(var(--i) * .05s);
+}
+@keyframes card-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.course-card:hover { transform: translateY(-6px); box-shadow: 0 0 0 .5px #DADDE5, 0 14px 36px -12px rgba(30, 112, 254, .22); }
+.course-cover { display: block; height: 172px; overflow: hidden; flex: none; }
+.course-cover.tall { height: 182px; }
+.course-cover.tall + .course-body { margin-top: -49px; }
+.course-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.course-card:hover .course-cover img { transform: scale(1.06); }
+.course-body {
+  position: relative; margin-top: -39px; flex: none; height: 231px;
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 20px 24px 24px; border-radius: 20px;
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, .98) 50%, rgba(255, 255, 255, .98) 100%), #085AFC;
+}
+.course-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 26px; flex: none; }
+.course-logo { width: 143px; height: 24px; object-fit: contain; object-position: left center; }
+.course-tag { padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.course-tag.major { color: #0A99FF; background: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .85)), #0A99FF; }
+.course-tag.elective { color: #085AFC; background: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .85)), #085AFC; }
+.course-mid { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.course-title { font-size: 20px; font-weight: 700; line-height: 28px; color: #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.course-badge { position: absolute; top: 66px; right: 14px; width: 172px; height: 32px; pointer-events: none; }
+.course-lecturer { display: flex; align-items: center; gap: 4px; font: 400 14px/20px 'PingFang SC', var(--font); color: rgba(0, 0, 0, .6); }
+.i-person { width: 16px; height: 16px; flex: none; background: rgba(0, 0, 0, .5); -webkit-mask: url('../assets/figma/person.svg') no-repeat center / contain; mask: url('../assets/figma/person.svg') no-repeat center / contain; }
+.course-desc {
+  height: 42px; font: 400 14px/21px 'PingFang SC', var(--font); color: rgba(0, 0, 0, .6);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.course-cta {
+  flex: none; display: flex; align-items: center; justify-content: center; gap: 4px;
+  height: 41px; border-radius: 40px;
+  background: linear-gradient(90deg, #5CADFF 0%, #4C87FC 50%);
+  color: #fff; font-size: 16px; font-weight: 700; line-height: 1.3;
+  transition: filter .3s, transform .3s var(--ease);
+}
+.course-card:hover .course-cta { filter: brightness(1.06); }
+
+.course-empty { padding: 90px 0; text-align: center; color: var(--ink-2); font-size: 15px; }
+.course-empty button {
+  margin-top: 16px; padding: 10px 24px; border: 0; border-radius: 40px; cursor: pointer;
+  background: linear-gradient(90deg, #5CADFF 0%, #4C87FC 50%); color: #fff;
+  font: 700 14px var(--font);
+}
+
+/* 分页器 */
+.pagination { display: flex; align-items: center; justify-content: flex-end; gap: 30px; min-height: 44px; flex-wrap: wrap; }
+.pages { display: flex; }
+.page-numbers { display: flex; }
+.page-item {
+  height: 44px; min-width: 44px; padding: 0 14px; margin-left: -1px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #D4D6D9; background: #fff; cursor: pointer;
+  font: 400 12px/1.4 'PingFang SC', var(--font); color: #131B26;
+  transition: color .25s, border-color .25s, background .25s;
+}
+.page-item.edge { min-width: 64px; color: #ACB4BF; }
+.page-item.edge:first-child { border-radius: 8px 0 0 8px; }
+.pages .page-item.edge:last-child { border-radius: 0 8px 8px 0; }
+.page-item.active { background: #458FFF; border-color: #458FFF; color: #fff; font-weight: 600; position: relative; z-index: 1; }
+.page-item:disabled { color: #ACB4BF; cursor: default; }
+.page-item:not(:disabled):not(.active):hover { color: #458FFF; border-color: #458FFF; position: relative; z-index: 1; }
+.jump { display: flex; }
+.jump-box {
+  display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 8px;
+  border: 1px solid #D4D6D9; border-radius: 8px 0 0 8px; background: #fff;
+  font: 400 12px 'PingFang SC', var(--font); color: #ACB4BF;
+}
+.jump-box input { width: 26px; border: 0; outline: 0; background: transparent; text-align: center; font: 400 12px 'PingFang SC', var(--font); color: #131B26; }
+.jump-btn { min-width: 52px; border-radius: 0 8px 8px 0; color: #ACB4BF; }
+.jump-btn:hover { color: #458FFF; border-color: #458FFF; position: relative; z-index: 1; }
+.page-size { position: relative; display: flex; align-items: center; height: 44px; padding: 0 14px; border: 1px solid #E2E2E2; border-radius: 8px; background: #fff; }
+.page-size select { appearance: none; -webkit-appearance: none; border: 0; outline: 0; background: transparent; padding-right: 16px; cursor: pointer; font: 400 12px 'PingFang SC', var(--font); color: #131B26; }
+.i-caret { position: absolute; right: 12px; width: 8px; height: 8px; background: #3A8BFF; -webkit-mask: url('../assets/figma/caret.svg') no-repeat center / contain; mask: url('../assets/figma/caret.svg') no-repeat center / contain; pointer-events: none; }
+
+/* 响应式 */
+@media (max-width: 1400px) {
+  .course-grid { grid-template-columns: repeat(3, 1fr); }
+  .course-scroll { max-height: 1182px; }
+}
+@media (max-width: 1100px) {
+  .course-grid { grid-template-columns: repeat(2, 1fr); }
+  .courses-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .courses-tools { flex-wrap: wrap; gap: 16px; }
+  .course-scroll { max-height: none; overflow: visible; }
+}
+@media (max-width: 700px) {
+  .panel-courses { padding: 40px 20px 56px; gap: 28px; }
+  .course-grid { grid-template-columns: 1fr; }
+  .course-card { height: auto; }
+  .course-body { height: auto; }
+  .search { width: 100%; }
+  .tabs { width: 100%; justify-content: space-between; }
+  .tab { padding: 10px 16px; font-size: 15px; }
+  .pagination { justify-content: flex-start; gap: 12px; }
+}
