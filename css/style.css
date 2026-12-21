@@ -102,9 +102,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brand-text { display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; }
 .brand-text strong { font-size: 17px; font-weight: 900; letter-spacing: .0588em; color: #fff; line-height: 1.2; }
 .brand-text small { font-size: 6px; font-weight: 400; letter-spacing: .1667em; text-transform: uppercase; color: #fff; line-height: 1.2; }
-.user { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.user:hover .user-avatar { box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
-.user:hover .user-name { text-decoration: underline; text-underline-offset: 4px; }
+.user { display: flex; align-items: center; gap: 8px; }
 .user-avatar { width: 40px; height: 40px; border-radius: 40px; box-shadow: 0 0 0 1px #fff; }
 .user-name { font-size: 18px; font-weight: 500; color: #fff; line-height: 1; }
 .user .user-chevron { margin-left: -4px; }
